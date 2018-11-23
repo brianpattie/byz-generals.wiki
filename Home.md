@@ -10,7 +10,7 @@ The code is executed like so:
 
 The list of generals is a string of characters, "L" for loyal generals and "T" for traitorous ones.  The first general will be the commander while the rest are lieutenants.
 The command is a string, either "ATTACK" or "RETREAT" (case sensitive).
-m is the level of recursion, a positive integer.  The solution is guaranteed to work so long as there are 3m + 1 or more generals, and at most m traitors.
+m is the level of recursion, a positive integer.  The solution is guaranteed to work so long as there are 3m+1 or more generals, and at most m traitors.
  
 Example input:
  
@@ -90,6 +90,6 @@ Once a general has received all of it's expected messages, it calls the majority
 
 ![Order Tree](https://github.com/brianpattie/byz-generals/blob/master/images/Majority.png)
 
-Once majority() has been applied to every node, the root node will contain the order that will be chosen by every loyal general (assuming there are 3m + 1 or more generals, and at most m traitors).
+Once majority() has been applied to every node, the root node will contain the order that will be chosen by every loyal general (assuming there are 3m+1 or more generals, and at most m traitors).
 
 Check out some of the tests cases in the test folder.
