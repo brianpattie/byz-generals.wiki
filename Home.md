@@ -61,7 +61,7 @@ None of the lieutenants that receive this message will relay it now that r_level
 
 To decide what course of action to take, each lieutenant builds an order tree.  These trees are implemented using recursive python dictionaries for simplicity of programming.  If we execute "py byzgen.py LLLLT ATTACK 2" then lieutenant 1 (L1) would generate the tree we see below. _(PLEASE NOTE: "LLLLT ATTACK 2" is not actually guaranteed to work correctly because the m = 2 requires 7 generals, but these trees grow very fast, so this example is used only to demonstrate how the order tree is built)_
 
-![Order Tree](https://imgur.com/a/Y47tgyu)
+![Order Tree](https://github.com/brianpattie/byz-generals/blob/master/images/OrderTreeTTTL1-fade.png)
 (Grey nodes represent messages received from traitorous generals)
 
 Whenever a message is received, it's order is added in a node to the tree.  We iterate over the order_list to determine its position, using each integer as the dictionary key.  If L1 receives the following 3 messages:
