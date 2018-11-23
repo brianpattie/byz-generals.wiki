@@ -61,7 +61,9 @@ None of the lieutenants that receive this message will relay it now that r_level
 
 To decide what course of action to take, each lieutenant builds an order tree.  These trees are implemented using recursive python dictionaries for simplicity of programming.  If we execute "py byzgen.py LLLLT ATTACK 2" then lieutenant 1 (L1) would generate the tree we see below. _(PLEASE NOTE: "LLLLT ATTACK 2" is not actually guaranteed to work correctly because the m = 2 requires 7 generals, but these trees grow very fast, so this example is used only to demonstrate how the order tree is built)_
 
-![Order Tree](https://github.com/brianpattie/byz-generals/blob/master/images/OrderTreeTTTL1-fade.png)
+
+![Order Tree](https://github.com/brianpattie/byz-generals/blob/master/images/OrderTreeTTTL1.png)
+
 (Grey nodes represent messages received from traitorous generals)
 
 Whenever a message is received, it's order is added in a node to the tree.  We iterate over the order_list to determine its position, using each integer as the dictionary key.  If L1 receives the following 3 messages:
@@ -80,13 +82,13 @@ Whenever a message is received, it's order is added in a node to the tree.  We i
 
 then the nodes in the image below will be inserted:
 
-![Order Tree](https://imgur.com/a/LNIcW79)
+![Order Tree](https://github.com/brianpattie/byz-generals/blob/master/images/OrderTreeTTTL1-fade.png)
 
 Note that the order that L1 receives these messages does not influence the shape of the tree.  This is important because message order is not guaranteed.  If L1 received a message for position [0, 2, 3] before node [0, 2], then L1 would generate a node with order = None in position [0, 2] before inserting [0, 2, 3].
 
 Once a general has received all of it's expected messages, it calls the majority() method of its order tree.  This calls the recursive majority() method of the root node.  The diagram below depicts the same kind of order tree as above, but instead of labeling them with the general that sent the message, we use the order stored in the node.  The majority() method is applied using a post-order traversal of the tree.  The majority() method replaces the order in each node with the most common order among the node and it's immediate children.  In the event of a tie, "RETREAT" is chosen as the default option.  Note that for leave nodes, the only order being considered is the leaf node's order.  Leaf nodes are never changed by the majority() method.  In the image below, majority() is being applied to the yellow node.  Orders included in the vote are those in the yellow and green nodes.
 
-![Order Tree](https://imgur.com/a/w0W2suH)
+![Order Tree](https://github.com/brianpattie/byz-generals/blob/master/images/Majority.png)
 
 Once majority() has been applied to every node, the root node will contain the order that will be chosen by every loyal general (assuming there are 3m + 1 or more generals, and at most m traitors).
 
