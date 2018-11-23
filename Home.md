@@ -59,7 +59,7 @@ Lieutenant 2 will relay the follwoing message to all remaining lieutenants:
     
 None of the lieutenants that receive this message will relay it now that r_level is 0.
 
-To decide what course of action to take, each lieutenant builds an order tree.  These trees are implemented using recursive python dictionaries for simplicity of programming.  If we execute "py byzgen.py LLLLT ATTACK 2" then lieutenant 1 (L1) would generate the tree we see below. _(PLEASE NOTE: "LLLLT ATTACK 2" is not actually guaranteed to work correctly because the m = 2 requires 7 generals, but these trees grow very fast, so this example is used only to demonstrate how the order tree is built)_
+To decide what course of action to take, each lieutenant builds an order tree.  These trees are implemented using recursive python dictionaries for simplicity of programming.  If we execute "py byzgen.py LLLLT ATTACK 2" then lieutenant 1 (L1) would generate the tree we see below. _(PLEASE NOTE: "LLLLT ATTACK 2" is not actually guaranteed to work correctly because the case m = 2 requires 7 generals, but these trees grow very fast, so this example is used only to demonstrate how the order tree is built)_
 
 
 ![Order Tree](https://github.com/brianpattie/byz-generals/blob/master/images/OrderTreeTTTL1.png)
